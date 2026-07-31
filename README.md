@@ -1,210 +1,283 @@
-# 🚀 Numerai Crypto Portfolio
+# Numerai Crypto Machine Learning Pipeline
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A machine learning pipeline for the [Numerai Crypto](https://numer.ai/tournament) tournament, featuring automated feature engineering, LightGBM modeling, and API integration for weekly submissions.
+Machine learning pipeline developed for the [Numerai Crypto](https://numer.ai/tournament) tournament, focused on financial signal generation through automated feature engineering, LightGBM modeling, and automated prediction submission.
+
+The project implements an end-to-end workflow covering data preparation, feature construction, model training, evaluation, and API-based submission.
+
 
 ---
 
-## 📊 Model Performance
+# Model Performance
 
-### Performance Metrics
+## Performance Metrics
+
 ![Performance Metrics](images/performance_metrics.png)
 
-Key performance indicators evaluated on out-of-sample test data demonstrate strong model effectiveness with positive correlation, solid risk-adjusted returns, and controlled drawdown.
+Model evaluation is performed on out-of-sample data using Numerai's scoring framework, measuring predictive correlation, risk-adjusted performance, and portfolio behavior.
 
-### Cumulative Performance
+
+## Cumulative Performance
+
 ![Cumulative Return](images/cumulative_return.png)
 
-The model maintains consistent upward trajectory in cumulative correlation, showing robust ranking ability throughout the test period.
+The cumulative performance analysis highlights the model's ability to generate consistent predictive signals across different market conditions.
 
-### Feature Importance Analysis
+
+## Feature Importance Analysis
+
 ![Feature Importance](images/feature_importance.png)
 
-Top features combine momentum indicators, volatility measures, and cross-sectional rankings.
+The most relevant features include momentum indicators, volatility signals, and cross-sectional ranking factors commonly used in quantitative modeling.
+
 
 ---
 
-## 🏗️ Project Structure
+# Project Structure
 
 ```
 numerai-crypto-portfolio/
 ├── src/
-│   ├── main.ipynb               # Interactive notebook (train + submit)
-│   └── main.py                  # Python script version
-├── notebooks/                   # Additional analysis
-├── images/                      # Performance charts
-├── generate_plots.ipynb         # Create visualizations
-├── generate_plots.py            # Script version
-├── requirements.txt             # Dependencies
+│   ├── main.ipynb               # Training and submission workflow
+│   └── main.py                  # Automated pipeline execution
+├── notebooks/                   # Exploratory analysis
+├── images/                      # Evaluation plots
+├── generate_plots.ipynb         # Visualization notebook
+├── generate_plots.py            # Visualization script
+├── requirements.txt             # Python dependencies
 ├── .gitignore
-├── .env.example                 # Template for API credentials
+├── .env.example                 # API configuration template
 └── README.md
 ```
 
----
-
-## 🔧 Features
-
-**Advanced Feature Engineering**
-- Mathematical transformations (momentum/volatility ratios, RSI products)
-- Cross-sectional rankings for market-neutral signals
-- Interaction features (risk-adjusted momentum, divergence indicators)
-
-**Production ML Pipeline**
-- LightGBM Regressor optimized for crypto data
-- Full historical training on Numerai's dataset
-- Temporal consistency via date-aware normalization
-
-**Best Practices**
-- API credentials via environment variables
-- `.gitignore` excludes sensitive data
-- Clean code structure with docstrings
-
-**Automated Submission**
-- Direct Numerai API integration
-- One-command weekly submissions
-- Local CSV export for review
 
 ---
 
-## 📦 Installation
+# Key Components
 
-**Requirements:** Python 3.9+
+## Feature Engineering
 
-### Setup
+The pipeline includes domain-driven feature construction:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/numerai-crypto-portfolio.git
-   cd numerai-crypto-portfolio
-   ```
+- Momentum and volatility transformations
+- Risk-adjusted return indicators
+- Cross-sectional ranking features
+- Interaction features capturing relationships between market signals
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
 
-3. **Configure API credentials**
-   
-   Copy `.env.example` to `.env` and add your credentials:
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit `.env`:
-   ```
-   NUMERAI_PUBLIC_ID=your_public_id_here
-   NUMERAI_SECRET_KEY=your_secret_key_here
-   NUMERAI_MODEL_ID=your_model_id_here
-   ```
+## Machine Learning Pipeline
 
-   Get credentials from [numer.ai/account](https://numer.ai/account)
-   - Find your Model ID in the tournament page
+The modeling workflow includes:
 
-   **Important:** Never commit the `.env` file to version control!
+- LightGBM gradient boosting model
+- Training on historical Numerai Crypto data
+- Temporal data handling to preserve market chronology
+- Model inference on live tournament data
+
+
+## Reproducibility and Automation
+
+The project follows production-oriented practices:
+
+- API credentials managed through environment variables
+- Sensitive files excluded through `.gitignore`
+- Modular code organization
+- Automated weekly prediction generation
+
+
+## Submission Workflow
+
+Integrated Numerai API workflow:
+
+- Generates tournament predictions
+- Validates submission format
+- Exports prediction files locally
+- Uploads predictions automatically
+
 
 ---
 
-## 🚀 Usage
+# Installation
 
-### Running the Pipeline
+## Requirements
 
-You can use either Jupyter Notebooks (interactive) or Python scripts (automated).
+Python 3.9+
 
-**Option 1: Jupyter Notebook**
+
+## Setup
+
+### Clone the repository
+
+```bash
+git clone https://github.com/yourusername/numerai-crypto-portfolio.git
+cd numerai-crypto-portfolio
+```
+
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+
+### Configure API credentials
+
+Copy the environment template:
+
+```bash
+cp .env.example .env
+```
+
+Configure:
+
+```env
+NUMERAI_PUBLIC_ID=your_public_id_here
+NUMERAI_SECRET_KEY=your_secret_key_here
+NUMERAI_MODEL_ID=your_model_id_here
+```
+
+Credentials can be obtained from:
+
+https://numer.ai/account
+
+
+**Note:** Never commit the `.env` file to version control.
+
+
+---
+
+# Usage
+
+## Run the Pipeline
+
+The project can be executed either interactively through Jupyter Notebook or directly as a Python script.
+
+
+### Jupyter Notebook
 
 ```bash
 jupyter notebook
-# Open: src/main.ipynb
-# Run all cells
 ```
 
-**Option 2: Python Script**
+Open:
+
+```
+src/main.ipynb
+```
+
+and run all cells.
+
+
+### Python Script
 
 ```bash
 python src/main.py
 ```
 
-**What it does:**
-1. Downloads training data from Numerai
-2. Applies feature engineering
-3. Trains LightGBM model
-4. Gets live tournament data
-5. Generates predictions
-6. Submits to Numerai API
 
-### Generating Plots
+The pipeline performs:
 
-To create performance visualizations:
+1. Download of Numerai training data
+2. Feature engineering
+3. LightGBM model training
+4. Retrieval of live tournament data
+5. Prediction generation
+6. Submission through Numerai API
+
+
+---
+
+# Generate Visualizations
+
+Create evaluation plots with:
 
 ```bash
 python generate_plots.py
-# or use generate_plots.ipynb
 ```
 
-Creates:
-- `images/cumulative_return.png`
-- `images/feature_importance.png`
-- `images/performance_metrics.png`
+Generated outputs:
+
+```
+images/
+├── cumulative_return.png
+├── feature_importance.png
+└── performance_metrics.png
+```
+
 
 ---
 
-## 📈 Model Details
+# Model Configuration
 
-**Target:** `target_binned_return_20` (20-bar forward returns)
+**Prediction Target**
 
-**Algorithm:** LightGBM Gradient Boosting
+```
+target_binned_return_20
+```
 
-Key hyperparameters:
-- `n_estimators`: 5000
-- `learning_rate`: 0.01  
-- `max_depth`: 5
-- `extra_trees`: True (adds regularization)
-- `colsample_bytree`: 0.8
+Forward 20-bar return prediction target.
 
-**Validation:**
-- Local: 80/20 temporal split
-- Live: Numerai's multi-era scoring
+
+**Algorithm**
+
+LightGBM Gradient Boosting
+
+
+**Main Hyperparameters**
+
+| Parameter | Value |
+|---|---:|
+| n_estimators | 5000 |
+| learning_rate | 0.01 |
+| max_depth | 5 |
+| extra_trees | True |
+| colsample_bytree | 0.8 |
+
+
+## Validation Strategy
+
+Evaluation is performed using:
+
+- Local temporal train/test split
+- Numerai live tournament scoring across eras
+
 
 ---
 
-## 🛠️ Future Ideas
+# Future Improvements
 
-- Add more exploratory notebooks
-- Try ensemble models (XGBoost, Neural Networks)
-- Experiment with different feature combinations
-- Add model tracking with MLflow
-- Dockerize for reproducibility
+Potential extensions:
+
+- Ensemble models (XGBoost, neural networks)
+- Additional market feature engineering
+- Experiment tracking with MLflow
+- Containerized deployment with Docker
+- Automated model retraining pipeline
+
 
 ---
 
-## 📚 Resources
+# Resources
 
-- [Numerai Crypto Docs](https://docs.numer.ai/numerai-crypto/crypto-overview)
-- [LightGBM Docs](https://lightgbm.readthedocs.io/)
+- [Numerai Crypto Documentation](https://docs.numer.ai/numerai-crypto/crypto-overview)
+- [LightGBM Documentation](https://lightgbm.readthedocs.io/)
 - [Numerapi Client](https://github.com/uuazed/numerapi)
 
----
-
-## ⚠️ Disclaimer
-
-This is an educational project. Cryptocurrency predictions involve risk. Past performance doesn't guarantee future results.
 
 ---
 
-## 📄 License
+# Disclaimer
 
-MIT License - see [LICENSE](LICENSE) file.
+This project is developed for educational and research purposes.
 
----
+Cryptocurrency markets involve significant uncertainty and risk. Historical model performance does not guarantee future results.
 
-## 👍 Contributing
-
-Issues and pull requests welcome!
 
 ---
 
-**Built for the Numerai community** ✨
+# License
 
+MIT License. See [LICENSE](LICENSE) for details.
